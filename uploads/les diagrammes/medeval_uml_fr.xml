@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    
+    <!-- ===== STYLES GLOBAUX ===== -->
+    <mxCell id="styles" value="" style="html=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0" y="0" width="0" height="0" as="geometry"/>
+    </mxCell>
+    
+    <!-- ===== TITRE ===== -->
+    <mxCell id="title" value="DIAGRAMME ENTITÉ-ASSOCIATION - BASE DE DONNÉES MEDEVAL" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=20;fontStyle=1;fontColor=#7C3AED;" vertex="1" parent="1">
+      <mxGeometry x="300" y="10" width="600" height="40" as="geometry"/>
+    </mxCell>
+    
+    <!-- ===== LÉGENDE ===== -->
+    <mxCell id="legend" value="LÉGENDE&#10;━━━━━━━━━━━━━━━━━━&#10;🔷 Table principale&#10;🔶 Table de liaison&#10;🔑 Clé primaire (PK)&#10;🔗 Clé étrangère (FK)&#10;1───1 Relation un-à-un&#10;1───* Relation un-à-plusieurs&#10;*───* Relation plusieurs-à-plusieurs&#10;📊 Table d'audit/historique" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;strokeWidth=1;fontSize=10;shadow=1;" vertex="1" parent="1">
+      <mxGeometry x="30" y="650" width="200" height="190" as="geometry"/>
+    </mxCell>
+    
+    <!-- ===== LIGNE 1 : PATIENT ET NOTIFICATIONS ===== -->
+    
+    <!-- PATIENT -->
+    <mxCell id="patient" value="&lt;b&gt;🧑 PATIENT&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;👤 nom : varchar(255)&lt;br&gt;✉️ email : varchar(255) UK&lt;br&gt;📞 telephone : varchar(20)&lt;br&gt;🔒 mot_de_passe : varchar(255)&lt;br&gt;📅 date_inscription : datetime&lt;br&gt;🎂 date_naissance : date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontSize=10;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="60" y="80" width="220" height="170" as="geometry"/>
+    </mxCell>
+    
+    <!-- NOTIFICATIONS -->
+    <mxCell id="notification" value="&lt;b&gt;🔔 NOTIFICATION&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 patient_id&lt;/b&gt; : int FK&lt;br&gt;📝 message : text&lt;br&gt;🏷️ type : varchar(50)&lt;br&gt;👁️ lu : tinyint(1)&lt;br&gt;📅 date_creation : datetime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=2;fontSize=10;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="320" y="80" width="200" height="150" as="geometry"/>
+    </mxCell>
+    
+    <!-- RELATION PATIENT-NOTIFICATION -->
+    <mxCell id="relPatientNotif" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#3B82F6;endArrow=block;endFill=1;" edge="1" parent="1" source="patient" target="notification">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relPatientNotif1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relPatientNotifN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- ===== LIGNE 2 : CENTRE ET PROFESSIONNELS ===== -->
+    
+    <!-- CENTRE SANTÉ -->
+    <mxCell id="centre" value="&lt;b&gt;🏥 CENTRE SANTÉ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;🏢 nom : varchar(255)&lt;br&gt;📍 adresse : text&lt;br&gt;📞 telephone : varchar(20)&lt;br&gt;✉️ email : varchar(255) UK&lt;br&gt;🔒 mot_de_passe : varchar(255)&lt;br&gt;🎯 specialite : varchar(255)&lt;br&gt;🖼️ logo : varchar(500)&lt;br&gt;📊 statut : enum&lt;br&gt;📅 date_inscription : datetime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#10B981;strokeWidth=2;fontSize=10;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="60" y="290" width="220" height="220" as="geometry"/>
+    </mxCell>
+    
+    <!-- PROFESSIONNEL SANTÉ -->
+    <mxCell id="professionnel" value="&lt;b&gt;👨‍⚕️ PROFESSIONNEL&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 centre_sante_id&lt;/b&gt; : int FK&lt;br&gt;👤 nom : varchar(100)&lt;br&gt;👥 prenoms : varchar(200)&lt;br&gt;🎂 date_naissance : date&lt;br&gt;⏳ annees_experience : int&lt;br&gt;🏥 domaine : varchar(100)&lt;br&gt;✉️ email : varchar(100) UK&lt;br&gt;🔒 mot_de_passe : varchar(255)&lt;br&gt;📞 telephone : varchar(20)&lt;br&gt;🎯 specialite : varchar(100)&lt;br&gt;🖼️ photo : varchar(255)&lt;br&gt;✅ actif : tinyint(1)&lt;br&gt;⭐ moyenne_notes : decimal(3,2)&lt;br&gt;📊 nombre_avis : int&lt;br&gt;🏆 classement : int" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#10B981;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="320" y="250" width="250" height="280" as="geometry"/>
+    </mxCell>
+    
+    <!-- CLASSEMENT PROFESSIONNELS (historique) -->
+    <mxCell id="classementProf" value="&lt;b&gt;📊 CLASSEMENT PROF&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 professionnel_id&lt;/b&gt; : int FK&lt;br&gt;🏆 classement : int&lt;br&gt;⭐ moyenne_notes : decimal(3,2)&lt;br&gt;📊 nombre_avis : int&lt;br&gt;📅 date_classement : timestamp&lt;br&gt;📆 periode : varchar(20)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="600" y="270" width="200" height="150" as="geometry"/>
+    </mxCell>
+    
+    <!-- RELATION CENTRE-PROFESSIONNEL -->
+    <mxCell id="relCentreProf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#10B981;endArrow=block;endFill=1;" edge="1" parent="1" source="centre" target="professionnel">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relCentreProf1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relCentreProfN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- RELATION PROFESSIONNEL-CLASSEMENT -->
+    <mxCell id="relProfClass" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6B7280;endArrow=block;endFill=1;" edge="1" parent="1" source="professionnel" target="classementProf">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relProfClass1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relProfClassN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- ===== LIGNE 3 : ADMIN ET LOGS ===== -->
+    
+    <!-- ADMIN -->
+    <mxCell id="admin" value="&lt;b&gt;⚙️ ADMIN&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;👤 nom_utilisateur : varchar(50) UK&lt;br&gt;✉️ email : varchar(100) UK&lt;br&gt;🎭 role : varchar(50)&lt;br&gt;🔑 permissions : text (JSON)&lt;br&gt;🔒 mot_de_passe : varchar(255)&lt;br&gt;📅 date_creation : timestamp&lt;br&gt;🔐 reset_token : varchar(64)&lt;br&gt;⏰ reset_expires : datetime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="60" y="550" width="220" height="210" as="geometry"/>
+    </mxCell>
+    
+    <!-- ADMIN ACTIONS LOG -->
+    <mxCell id="adminActionsLog" value="&lt;b&gt;📝 ADMIN ACTIONS LOG&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 admin_id&lt;/b&gt; : int FK&lt;br&gt;⚡ action : varchar(100)&lt;br&gt;📋 details : text&lt;br&gt;🌐 ip_address : varchar(45)&lt;br&gt;📱 user_agent : text&lt;br&gt;📅 date_action : timestamp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="320" y="550" width="220" height="170" as="geometry"/>
+    </mxCell>
+    
+    <!-- ADMIN LOGS -->
+    <mxCell id="adminLogs" value="&lt;b&gt;📋 ADMIN LOGS&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 admin_id&lt;/b&gt; : int FK&lt;br&gt;⚡ action : varchar(50)&lt;br&gt;🌐 ip_address : varchar(45)&lt;br&gt;📱 user_agent : text&lt;br&gt;📋 details : text&lt;br&gt;📅 date_action : timestamp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="580" y="550" width="220" height="170" as="geometry"/>
+    </mxCell>
+    
+    <!-- LOGIN ATTEMPTS -->
+    <mxCell id="loginAttempt" value="&lt;b&gt;🔐 LOGIN ATTEMPTS&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;👤 username : varchar(100)&lt;br&gt;🌐 ip_address : varchar(45)&lt;br&gt;📅 attempt_time : timestamp&lt;br&gt;✅ success : tinyint(1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="840" y="550" width="200" height="130" as="geometry"/>
+    </mxCell>
+    
+    <!-- RELATIONS ADMIN-LOGS -->
+    <mxCell id="relAdminActions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#EF4444;endArrow=block;endFill=1;" edge="1" parent="1" source="admin" target="adminActionsLog">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relAdminActions1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relAdminActionsN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <mxCell id="relAdminLogs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#EF4444;endArrow=block;endFill=1;" edge="1" parent="1" source="admin" target="adminLogs">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relAdminLogs1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relAdminLogsN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- ===== LIGNE 4 : ARTICLES ===== -->
+    
+    <!-- ARTICLES SANTÉ -->
+    <mxCell id="article" value="&lt;b&gt;📰 ARTICLE SANTÉ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 centre_sante_id&lt;/b&gt; : int FK&lt;br&gt;&lt;b&gt;🔗 approuve_par&lt;/b&gt; : int FK (admin)&lt;br&gt;📌 titre : varchar(500)&lt;br&gt;📄 contenu : text&lt;br&gt;🖼️ image : varchar(500)&lt;br&gt;📊 statut_approbation : varchar(20)&lt;br&gt;📅 date_approbation : datetime&lt;br&gt;📝 commentaire_rejet : text&lt;br&gt;📅 date_publication : datetime&lt;br&gt;📊 statut : enum" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#7C3AED;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="320" y="750" width="250" height="230" as="geometry"/>
+    </mxCell>
+    
+    <!-- RELATION CENTRE-ARTICLE -->
+    <mxCell id="relCentreArticle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#10B981;endArrow=block;endFill=1;" edge="1" parent="1" source="centre" target="article">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relCentreArticle1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relCentreArticleN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- RELATION ADMIN-ARTICLE -->
+    <mxCell id="relAdminArticle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#EF4444;endArrow=block;endFill=1;" edge="1" parent="1" source="admin" target="article">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relAdminArticle1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relAdminArticleN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- ===== LIGNE 5 : RENDEZ-VOUS ET AVIS ===== -->
+    
+    <!-- RENDEZ-VOUS -->
+    <mxCell id="rendezVous" value="&lt;b&gt;📅 RENDEZ-VOUS&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 patient_id&lt;/b&gt; : int FK&lt;br&gt;&lt;b&gt;🔗 centre_sante_id&lt;/b&gt; : int FK&lt;br&gt;&lt;b&gt;🔗 professionnel_id&lt;/b&gt; : int FK&lt;br&gt;👤 patient_nom : varchar(255)&lt;br&gt;✉️ patient_email : varchar(255)&lt;br&gt;📞 patient_telephone : varchar(20)&lt;br&gt;📅 date_heure : datetime&lt;br&gt;📋 motif : text&lt;br&gt;✅ valide_par_centre : tinyint(1)&lt;br&gt;🔑 code_rdv : varchar(10) UK&lt;br&gt;📊 statut : enum&lt;br&gt;📝 raison_rejet : text&lt;br&gt;🔐 mot_de_passe_valide : tinyint(1)&lt;br&gt;📅 date_creation : datetime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#10B981;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="600" y="750" width="260" height="270" as="geometry"/>
+    </mxCell>
+    
+    <!-- AVIS -->
+    <mxCell id="avis" value="&lt;b&gt;⭐ AVIS&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 rendez_vous_id&lt;/b&gt; : int FK&lt;br&gt;&lt;b&gt;🔗 professionnel_id&lt;/b&gt; : int FK&lt;br&gt;💬 commentaire : text&lt;br&gt;🖼️ preuve_photo : varchar(500)&lt;br&gt;📊 statut_validation : enum&lt;br&gt;📅 date_creation : datetime&lt;br&gt;🤖 note_ia : int&lt;br&gt;📊 confiance_ia : float" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="900" y="800" width="220" height="190" as="geometry"/>
+    </mxCell>
+    
+    <!-- RELATIONS RENDEZ-VOUS -->
+    <mxCell id="relRdvPatient" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#3B82F6;endArrow=block;endFill=1;" edge="1" parent="1" source="patient" target="rendezVous">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relRdvPatient1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relRdvPatientN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <mxCell id="relRdvCentre" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#10B981;endArrow=block;endFill=1;" edge="1" parent="1" source="centre" target="rendezVous">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relRdvCentre1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relRdvCentreN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <mxCell id="relRdvProf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#10B981;endArrow=block;endFill=1;" edge="1" parent="1" source="professionnel" target="rendezVous">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relRdvProf1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relRdvProfN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- RELATION RENDEZ-VOUS - AVIS -->
+    <mxCell id="relRdvAvis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#F59E0B;endArrow=block;endFill=1;" edge="1" parent="1" source="rendezVous" target="avis">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relRdvAvis1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relRdvAvisN" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- RELATION AVIS-PROFESSIONNEL -->
+    <mxCell id="relAvisProf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#F59E0B;endArrow=block;endFill=1;" edge="1" parent="1" source="professionnel" target="avis">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relAvisProf1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relAvisProfN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- ===== LIGNE 6 : CONVERSATIONS ===== -->
+    
+    <!-- CONVERSATIONS -->
+    <mxCell id="conversation" value="&lt;b&gt;💬 CONVERSATION&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;📝 sujet : varchar(255)&lt;br&gt;🏷️ type_conversation : enum&lt;br&gt;📅 created_at : datetime&lt;br&gt;📅 updated_at : datetime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontSize=10;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="900" y="100" width="220" height="140" as="geometry"/>
+    </mxCell>
+    
+    <!-- CONVERSATION PARTICIPANTS (table de liaison) -->
+    <mxCell id="participant" value="&lt;b&gt;👥 CONVERSATION PARTICIPANT&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 conversation_id&lt;/b&gt; : int FK&lt;br&gt;👤 user_type : enum&lt;br&gt;&lt;b&gt;🔗 user_id&lt;/b&gt; : int" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontSize=10;shadow=1;" vertex="1" parent="1">
+      <mxGeometry x="900" y="270" width="220" height="100" as="geometry"/>
+    </mxCell>
+    
+    <!-- MESSAGES -->
+    <mxCell id="message" value="&lt;b&gt;✉️ MESSAGE&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 conversation_id&lt;/b&gt; : int FK&lt;br&gt;👤 sender_type : enum&lt;br&gt;&lt;b&gt;🔗 sender_id&lt;/b&gt; : int&lt;br&gt;💬 message : text&lt;br&gt;👁️ vu : tinyint(1)&lt;br&gt;📅 vu_at : datetime&lt;br&gt;📅 created_at : datetime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="1150" y="200" width="220" height="160" as="geometry"/>
+    </mxCell>
+    
+    <!-- MESSAGE ATTACHMENTS -->
+    <mxCell id="attachment" value="&lt;b&gt;📎 MESSAGE ATTACHMENT&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 message_id&lt;/b&gt; : int FK&lt;br&gt;📄 file_name : varchar(255)&lt;br&gt;📁 file_path : varchar(500)&lt;br&gt;📊 file_size : int&lt;br&gt;🏷️ file_type : varchar(100)&lt;br&gt;📅 created_at : datetime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="1150" y="380" width="220" height="150" as="geometry"/>
+    </mxCell>
+    
+    <!-- RELATIONS CONVERSATION -->
+    <mxCell id="relConvParticipant" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#DB2777;endArrow=block;endFill=1;" edge="1" parent="1" source="conversation" target="participant">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relConvParticipant1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relConvParticipantN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <mxCell id="relConvMessage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#DB2777;endArrow=block;endFill=1;" edge="1" parent="1" source="conversation" target="message">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relConvMessage1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relConvMessageN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <mxCell id="relMessageAttach" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6B7280;endArrow=block;endFill=1;" edge="1" parent="1" source="message" target="attachment">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relMessageAttach1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relMessageAttachN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- ===== TABLES ADDITIONNELLES ===== -->
+    
+    <!-- PASSWORD RESETS -->
+    <mxCell id="passwordReset" value="&lt;b&gt;🔑 PASSWORD RESET&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;✉️ email : varchar(255)&lt;br&gt;🔐 token : varchar(255)&lt;br&gt;👤 type_compte : enum&lt;br&gt;⏰ expires_at : datetime&lt;br&gt;📅 created_at : timestamp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="900" y="450" width="220" height="150" as="geometry"/>
+    </mxCell>
+    
+    <!-- NOTIFICATIONS CENTRE -->
+    <mxCell id="notifCentre" value="&lt;b&gt;🔔 NOTIF CENTRE&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 centre_id&lt;/b&gt; : int FK&lt;br&gt;📝 message : text&lt;br&gt;🏷️ type : varchar(50)&lt;br&gt;👁️ lu : tinyint(1)&lt;br&gt;📅 date_creation : timestamp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="600" y="1050" width="200" height="140" as="geometry"/>
+    </mxCell>
+    
+    <!-- RELATION CENTRE-NOTIF CENTRE -->
+    <mxCell id="relCentreNotif" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#10B981;endArrow=block;endFill=1;" edge="1" parent="1" source="centre" target="notifCentre">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relCentreNotif1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relCentreNotifN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- ===== NOTES ===== -->
+    <mxCell id="notePK" value="🔑 Clé primaire (PK) - Identifiant unique" style="note;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#EAB308;fontSize=8;shadow=1;" vertex="1" parent="1">
+      <mxGeometry x="250" y="650" width="150" height="25" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="noteFK" value="🔗 Clé étrangère (FK) - Référence à une autre table" style="note;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#EAB308;fontSize=8;shadow=1;" vertex="1" parent="1">
+      <mxGeometry x="410" y="650" width="180" height="25" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="noteUK" value="🔐 Unique Key (UK) - Valeur unique dans la table" style="note;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#EAB308;fontSize=8;shadow=1;" vertex="1" parent="1">
+      <mxGeometry x="600" y="650" width="180" height="25" as="geometry"/>
+    </mxCell>
+    
+  </root>
+</mxGraphModel>

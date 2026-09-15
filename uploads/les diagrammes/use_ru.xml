@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-03-20T12:00:00.000Z" agent="Mozilla/5.0" version="21.2.8" etag="medeval-ru" type="google">
+  <diagram name="Диаграмма вариантов использования" id="use-case-ru">
+    <mxGraphModel dx="1422" dy="793" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ========== АКТЁРЫ ========== -->
+        <mxCell id="actorPatient" value="Пациент" style="shape=umlActor;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="40" width="30" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="actorCentre" value="Медицинский центр" style="shape=umlActor;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;align=center;" vertex="1" parent="1">
+          <mxGeometry x="500" y="40" width="30" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="actorAdmin" value="Администратор" style="shape=umlActor;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;align=center;" vertex="1" parent="1">
+          <mxGeometry x="900" y="40" width="30" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ========== ВАРИАНТЫ ПАЦИЕНТА ========== -->
+        <mxCell id="ucPatient1" value="Зарегистрироваться / Войти" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="20" y="160" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucPatient2" value="Просматривать центры" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="20" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucPatient3" value="Записаться на приём" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="20" y="320" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucPatient4" value="Оставить отзыв" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="20" y="400" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucPatient5" value="Управлять профилем" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="20" y="480" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucPatient6" value="Получать уведомления" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="20" y="560" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucPatient7" value="Отправлять сообщения" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="20" y="640" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ========== ВАРИАНТЫ ЦЕНТРА ========== -->
+        <mxCell id="ucCentre1" value="Управлять профилем центра" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="420" y="160" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucCentre2" value="Управлять сотрудниками" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="420" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucCentre3" value="Подтверждать / Отклонять записи" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="420" y="320" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucCentre4" value="Проверять код пациента" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="420" y="400" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucCentre5" value="Публиковать статьи" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="420" y="480" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucCentre6" value="Просматривать отзывы" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="420" y="560" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucCentre7" value="Отправлять сообщения" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="420" y="640" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ========== ВАРИАНТЫ АДМИНИСТРАТОРА ========== -->
+        <mxCell id="ucAdmin1" value="Войти (с учётом ролей)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="820" y="160" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucAdmin2" value="Управлять пациентами" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="820" y="240" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucAdmin3" value="Управлять центрами" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="820" y="320" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucAdmin4" value="Подтверждать центр" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="820" y="400" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucAdmin5" value="Управлять отзывами" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="820" y="480" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucAdmin6" value="Анализировать отзывы (ИИ)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="820" y="560" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucAdmin7" value="Управлять статьями" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="820" y="640" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucAdmin8" value="Одобрять / Отклонять статьи" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="820" y="720" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucAdmin9" value="Управлять администраторами" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="820" y="800" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucAdmin10" value="Просматривать логи" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="820" y="880" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ========== СВЯЗИ АКТЁР → ВАРИАНТ ========== -->
+        <!-- Пациент -->
+        <mxCell id="linkPatient1" edge="1" parent="1" source="actorPatient" target="ucPatient1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkPatient2" edge="1" parent="1" source="actorPatient" target="ucPatient2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkPatient3" edge="1" parent="1" source="actorPatient" target="ucPatient3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkPatient4" edge="1" parent="1" source="actorPatient" target="ucPatient4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkPatient5" edge="1" parent="1" source="actorPatient" target="ucPatient5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkPatient6" edge="1" parent="1" source="actorPatient" target="ucPatient6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkPatient7" edge="1" parent="1" source="actorPatient" target="ucPatient7"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Центр -->
+        <mxCell id="linkCentre1" edge="1" parent="1" source="actorCentre" target="ucCentre1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkCentre2" edge="1" parent="1" source="actorCentre" target="ucCentre2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkCentre3" edge="1" parent="1" source="actorCentre" target="ucCentre3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkCentre4" edge="1" parent="1" source="actorCentre" target="ucCentre4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkCentre5" edge="1" parent="1" source="actorCentre" target="ucCentre5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkCentre6" edge="1" parent="1" source="actorCentre" target="ucCentre6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkCentre7" edge="1" parent="1" source="actorCentre" target="ucCentre7"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Администратор -->
+        <mxCell id="linkAdmin1" edge="1" parent="1" source="actorAdmin" target="ucAdmin1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkAdmin2" edge="1" parent="1" source="actorAdmin" target="ucAdmin2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkAdmin3" edge="1" parent="1" source="actorAdmin" target="ucAdmin3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkAdmin4" edge="1" parent="1" source="actorAdmin" target="ucAdmin4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkAdmin5" edge="1" parent="1" source="actorAdmin" target="ucAdmin5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkAdmin6" edge="1" parent="1" source="actorAdmin" target="ucAdmin6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkAdmin7" edge="1" parent="1" source="actorAdmin" target="ucAdmin7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkAdmin8" edge="1" parent="1" source="actorAdmin" target="ucAdmin8"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkAdmin9" edge="1" parent="1" source="actorAdmin" target="ucAdmin9"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="linkAdmin10" edge="1" parent="1" source="actorAdmin" target="ucAdmin10"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- ========== МЕЖДОМЕННЫЕ СВЯЗИ (пунктир) ========== -->
+        <mxCell id="dash1" value="инициирует" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;endFill=0;strokeColor=#666666;" edge="1" parent="1" source="ucPatient3" target="ucCentre3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="200" y="350"/><mxPoint x="370" y="350"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="dash2" value="отправляется на модерацию" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;endFill=0;strokeColor=#666666;" edge="1" parent="1" source="ucPatient4" target="ucAdmin5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="180" y="430"/><mxPoint x="770" y="500"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="dash3" value="требует утверждения" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;endFill=0;strokeColor=#666666;" edge="1" parent="1" source="ucCentre5" target="ucAdmin8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="550" y="510"/><mxPoint x="770" y="750"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="dash4" value="управляются" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;endFill=0;strokeColor=#666666;" edge="1" parent="1" source="ucCentre2" target="ucAdmin3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="550" y="270"/><mxPoint x="770" y="340"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="dash5" value="уведомляет" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;endFill=0;strokeColor=#666666;" edge="1" parent="1" source="ucCentre3" target="ucPatient6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="370" y="350"/><mxPoint x="200" y="590"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="dash6" value="подтверждает" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;endFill=0;strokeColor=#666666;" edge="1" parent="1" source="ucAdmin4" target="ucCentre1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="970" y="430"/><mxPoint x="550" y="190"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="dash7" value="одобряет" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;endFill=0;strokeColor=#666666;" edge="1" parent="1" source="ucAdmin8" target="ucCentre5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="970" y="750"/><mxPoint x="550" y="510"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ========== ПОЯСНЕНИЕ ========== -->
+        <mxCell id="note1" value="Сплошные линии – прямое взаимодействие актёра с вариантом использования.&#10;Пунктирные линии – функциональные зависимости между вариантами разных доменов." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="750" width="400" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

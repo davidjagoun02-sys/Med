@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    
+    <!-- ===== ГЛОБАЛЬНЫЕ СТИЛИ ===== -->
+    <mxCell id="styles" value="" style="html=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0" y="0" width="0" height="0" as="geometry"/>
+    </mxCell>
+    
+    <!-- ===== ЗАГОЛОВОК ===== -->
+    <mxCell id="title" value="ДИАГРАММА СУЩНОСТЬ-СВЯЗЬ - БАЗА ДАННЫХ MEDEVAL" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=20;fontStyle=1;fontColor=#7C3AED;" vertex="1" parent="1">
+      <mxGeometry x="300" y="10" width="600" height="40" as="geometry"/>
+    </mxCell>
+    
+    <!-- ===== ЛЕГЕНДА ===== -->
+    <mxCell id="legend" value="ЛЕГЕНДА&#10;━━━━━━━━━━━━━━━━━━&#10;🔷 Основная таблица&#10;🔶 Связующая таблица&#10;🔑 Первичный ключ (PK)&#10;🔗 Внешний ключ (FK)&#10;1───1 Связь один-к-одному&#10;1───* Связь один-ко-многим&#10;*───* Связь многие-ко-многим&#10;📊 Таблица аудита/истории" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;strokeWidth=1;fontSize=10;shadow=1;" vertex="1" parent="1">
+      <mxGeometry x="30" y="650" width="200" height="200" as="geometry"/>
+    </mxCell>
+    
+    <!-- ===== ЛИНИЯ 1 : ПАЦИЕНТ И УВЕДОМЛЕНИЯ ===== -->
+    
+    <!-- ПАЦИЕНТ -->
+    <mxCell id="patient" value="&lt;b&gt;🧑 ПАЦИЕНТ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;👤 имя : varchar(255)&lt;br&gt;✉️ email : varchar(255) UK&lt;br&gt;📞 телефон : varchar(20)&lt;br&gt;🔒 пароль : varchar(255)&lt;br&gt;📅 дата_регистрации : datetime&lt;br&gt;🎂 дата_рождения : date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontSize=10;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="60" y="80" width="220" height="170" as="geometry"/>
+    </mxCell>
+    
+    <!-- УВЕДОМЛЕНИЯ -->
+    <mxCell id="notification" value="&lt;b&gt;🔔 УВЕДОМЛЕНИЕ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 patient_id&lt;/b&gt; : int FK&lt;br&gt;📝 сообщение : text&lt;br&gt;🏷️ тип : varchar(50)&lt;br&gt;👁️ прочитано : tinyint(1)&lt;br&gt;📅 дата_создания : datetime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=2;fontSize=10;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="320" y="80" width="200" height="150" as="geometry"/>
+    </mxCell>
+    
+    <!-- СВЯЗЬ ПАЦИЕНТ-УВЕДОМЛЕНИЕ -->
+    <mxCell id="relPatientNotif" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#3B82F6;endArrow=block;endFill=1;" edge="1" parent="1" source="patient" target="notification">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relPatientNotif1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relPatientNotifN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- ===== ЛИНИЯ 2 : ЦЕНТР И ПРОФЕССИОНАЛЫ ===== -->
+    
+    <!-- ЦЕНТР ЗДОРОВЬЯ -->
+    <mxCell id="centre" value="&lt;b&gt;🏥 ЦЕНТР ЗДОРОВЬЯ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;🏢 название : varchar(255)&lt;br&gt;📍 адрес : text&lt;br&gt;📞 телефон : varchar(20)&lt;br&gt;✉️ email : varchar(255) UK&lt;br&gt;🔒 пароль : varchar(255)&lt;br&gt;🎯 специализация : varchar(255)&lt;br&gt;🖼️ логотип : varchar(500)&lt;br&gt;📊 статус : enum&lt;br&gt;📅 дата_регистрации : datetime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#10B981;strokeWidth=2;fontSize=10;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="60" y="290" width="220" height="220" as="geometry"/>
+    </mxCell>
+    
+    <!-- ПРОФЕССИОНАЛ ЗДОРОВЬЯ -->
+    <mxCell id="professionnel" value="&lt;b&gt;👨‍⚕️ ПРОФЕССИОНАЛ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 centre_id&lt;/b&gt; : int FK&lt;br&gt;👤 фамилия : varchar(100)&lt;br&gt;👥 имя : varchar(200)&lt;br&gt;🎂 дата_рождения : date&lt;br&gt;⏳ опыт_лет : int&lt;br&gt;🏥 область : varchar(100)&lt;br&gt;✉️ email : varchar(100) UK&lt;br&gt;🔒 пароль : varchar(255)&lt;br&gt;📞 телефон : varchar(20)&lt;br&gt;🎯 специализация : varchar(100)&lt;br&gt;🖼️ фото : varchar(255)&lt;br&gt;✅ активен : tinyint(1)&lt;br&gt;⭐ средняя_оценка : decimal(3,2)&lt;br&gt;📊 кол_отзывов : int&lt;br&gt;🏆 рейтинг : int" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#10B981;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="320" y="250" width="250" height="290" as="geometry"/>
+    </mxCell>
+    
+    <!-- РЕЙТИНГ ПРОФЕССИОНАЛОВ (история) -->
+    <mxCell id="classementProf" value="&lt;b&gt;📊 РЕЙТИНГ ПРОФ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 professionnel_id&lt;/b&gt; : int FK&lt;br&gt;🏆 место : int&lt;br&gt;⭐ средняя_оценка : decimal(3,2)&lt;br&gt;📊 кол_отзывов : int&lt;br&gt;📅 дата_рейтинга : timestamp&lt;br&gt;📆 период : varchar(20)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="600" y="270" width="200" height="150" as="geometry"/>
+    </mxCell>
+    
+    <!-- СВЯЗЬ ЦЕНТР-ПРОФЕССИОНАЛ -->
+    <mxCell id="relCentreProf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#10B981;endArrow=block;endFill=1;" edge="1" parent="1" source="centre" target="professionnel">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relCentreProf1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relCentreProfN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- СВЯЗЬ ПРОФЕССИОНАЛ-РЕЙТИНГ -->
+    <mxCell id="relProfClass" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6B7280;endArrow=block;endFill=1;" edge="1" parent="1" source="professionnel" target="classementProf">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relProfClass1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relProfClassN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- ===== ЛИНИЯ 3 : АДМИН И ЛОГИ ===== -->
+    
+    <!-- АДМИН -->
+    <mxCell id="admin" value="&lt;b&gt;⚙️ АДМИН&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;👤 имя_пользователя : varchar(50) UK&lt;br&gt;✉️ email : varchar(100) UK&lt;br&gt;🎭 роль : varchar(50)&lt;br&gt;🔑 права : text (JSON)&lt;br&gt;🔒 пароль : varchar(255)&lt;br&gt;📅 дата_создания : timestamp&lt;br&gt;🔐 токен_сброса : varchar(64)&lt;br&gt;⏰ срок_действия : datetime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="60" y="550" width="220" height="210" as="geometry"/>
+    </mxCell>
+    
+    <!-- ЖУРНАЛ ДЕЙСТВИЙ АДМИНА -->
+    <mxCell id="adminActionsLog" value="&lt;b&gt;📝 ЖУРНАЛ ДЕЙСТВИЙ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 admin_id&lt;/b&gt; : int FK&lt;br&gt;⚡ действие : varchar(100)&lt;br&gt;📋 детали : text&lt;br&gt;🌐 ip_адрес : varchar(45)&lt;br&gt;📱 user_agent : text&lt;br&gt;📅 дата_действия : timestamp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="320" y="550" width="220" height="170" as="geometry"/>
+    </mxCell>
+    
+    <!-- ЖУРНАЛ ВХОДОВ АДМИНА -->
+    <mxCell id="adminLogs" value="&lt;b&gt;📋 ЖУРНАЛ ВХОДОВ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 admin_id&lt;/b&gt; : int FK&lt;br&gt;⚡ действие : varchar(50)&lt;br&gt;🌐 ip_адрес : varchar(45)&lt;br&gt;📱 user_agent : text&lt;br&gt;📋 детали : text&lt;br&gt;📅 дата_действия : timestamp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="580" y="550" width="220" height="170" as="geometry"/>
+    </mxCell>
+    
+    <!-- ПОПЫТКИ ВХОДА -->
+    <mxCell id="loginAttempt" value="&lt;b&gt;🔐 ПОПЫТКИ ВХОДА&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;👤 имя_пользователя : varchar(100)&lt;br&gt;🌐 ip_адрес : varchar(45)&lt;br&gt;📅 время_попытки : timestamp&lt;br&gt;✅ успех : tinyint(1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="840" y="550" width="200" height="130" as="geometry"/>
+    </mxCell>
+    
+    <!-- СВЯЗИ АДМИН-ЛОГИ -->
+    <mxCell id="relAdminActions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#EF4444;endArrow=block;endFill=1;" edge="1" parent="1" source="admin" target="adminActionsLog">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relAdminActions1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relAdminActionsN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <mxCell id="relAdminLogs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#EF4444;endArrow=block;endFill=1;" edge="1" parent="1" source="admin" target="adminLogs">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relAdminLogs1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relAdminLogsN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- ===== ЛИНИЯ 4 : СТАТЬИ ===== -->
+    
+    <!-- СТАТЬИ О ЗДОРОВЬЕ -->
+    <mxCell id="article" value="&lt;b&gt;📰 СТАТЬЯ О ЗДОРОВЬЕ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 centre_id&lt;/b&gt; : int FK&lt;br&gt;&lt;b&gt;🔗 одобрено_админом&lt;/b&gt; : int FK&lt;br&gt;📌 заголовок : varchar(500)&lt;br&gt;📄 содержание : text&lt;br&gt;🖼️ изображение : varchar(500)&lt;br&gt;📊 статус_одобрения : varchar(20)&lt;br&gt;📅 дата_одобрения : datetime&lt;br&gt;📝 комментарий_отказа : text&lt;br&gt;📅 дата_публикации : datetime&lt;br&gt;📊 статус : enum" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#7C3AED;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="320" y="760" width="250" height="240" as="geometry"/>
+    </mxCell>
+    
+    <!-- СВЯЗЬ ЦЕНТР-СТАТЬЯ -->
+    <mxCell id="relCentreArticle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#10B981;endArrow=block;endFill=1;" edge="1" parent="1" source="centre" target="article">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relCentreArticle1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relCentreArticleN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- СВЯЗЬ АДМИН-СТАТЬЯ -->
+    <mxCell id="relAdminArticle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#EF4444;endArrow=block;endFill=1;" edge="1" parent="1" source="admin" target="article">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relAdminArticle1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relAdminArticleN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- ===== ЛИНИЯ 5 : ЗАПИСИ И ОТЗЫВЫ ===== -->
+    
+    <!-- ЗАПИСЬ НА ПРИЕМ -->
+    <mxCell id="rendezVous" value="&lt;b&gt;📅 ЗАПИСЬ НА ПРИЕМ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 patient_id&lt;/b&gt; : int FK&lt;br&gt;&lt;b&gt;🔗 centre_id&lt;/b&gt; : int FK&lt;br&gt;&lt;b&gt;🔗 professionnel_id&lt;/b&gt; : int FK&lt;br&gt;👤 имя_пациента : varchar(255)&lt;br&gt;✉️ email_пациента : varchar(255)&lt;br&gt;📞 телефон_пациента : varchar(20)&lt;br&gt;📅 дата_время : datetime&lt;br&gt;📋 причина : text&lt;br&gt;✅ подтверждено_центром : tinyint(1)&lt;br&gt;🔑 код_записи : varchar(10) UK&lt;br&gt;📊 статус : enum&lt;br&gt;📝 причина_отказа : text&lt;br&gt;🔐 пароль_подтвержден : tinyint(1)&lt;br&gt;📅 дата_создания : datetime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#10B981;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="600" y="760" width="260" height="280" as="geometry"/>
+    </mxCell>
+    
+    <!-- ОТЗЫВ -->
+    <mxCell id="avis" value="&lt;b&gt;⭐ ОТЗЫВ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 rendez_vous_id&lt;/b&gt; : int FK&lt;br&gt;&lt;b&gt;🔗 professionnel_id&lt;/b&gt; : int FK&lt;br&gt;💬 комментарий : text&lt;br&gt;🖼️ фото_подтверждение : varchar(500)&lt;br&gt;📊 статус_проверки : enum&lt;br&gt;📅 дата_создания : datetime&lt;br&gt;🤖 оценка_ии : int&lt;br&gt;📊 уверенность_ии : float" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="900" y="820" width="220" height="190" as="geometry"/>
+    </mxCell>
+    
+    <!-- СВЯЗИ ЗАПИСЬ -->
+    <mxCell id="relRdvPatient" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#3B82F6;endArrow=block;endFill=1;" edge="1" parent="1" source="patient" target="rendezVous">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relRdvPatient1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relRdvPatientN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <mxCell id="relRdvCentre" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#10B981;endArrow=block;endFill=1;" edge="1" parent="1" source="centre" target="rendezVous">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relRdvCentre1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relRdvCentreN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <mxCell id="relRdvProf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#10B981;endArrow=block;endFill=1;" edge="1" parent="1" source="professionnel" target="rendezVous">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relRdvProf1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relRdvProfN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- СВЯЗЬ ЗАПИСЬ-ОТЗЫВ -->
+    <mxCell id="relRdvAvis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#F59E0B;endArrow=block;endFill=1;" edge="1" parent="1" source="rendezVous" target="avis">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relRdvAvis1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relRdvAvisN" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- СВЯЗЬ ОТЗЫВ-ПРОФЕССИОНАЛ -->
+    <mxCell id="relAvisProf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#F59E0B;endArrow=block;endFill=1;" edge="1" parent="1" source="professionnel" target="avis">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relAvisProf1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relAvisProfN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- ===== ЛИНИЯ 6 : ЧАТЫ ===== -->
+    
+    <!-- ЧАТ -->
+    <mxCell id="conversation" value="&lt;b&gt;💬 ЧАТ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;📝 тема : varchar(255)&lt;br&gt;🏷️ тип_чата : enum&lt;br&gt;📅 создан : datetime&lt;br&gt;📅 обновлен : datetime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontSize=10;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="900" y="100" width="220" height="140" as="geometry"/>
+    </mxCell>
+    
+    <!-- УЧАСТНИКИ ЧАТА (связующая таблица) -->
+    <mxCell id="participant" value="&lt;b&gt;👥 УЧАСТНИКИ ЧАТА&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 conversation_id&lt;/b&gt; : int FK&lt;br&gt;👤 тип_пользователя : enum&lt;br&gt;&lt;b&gt;🔗 user_id&lt;/b&gt; : int" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontSize=10;shadow=1;" vertex="1" parent="1">
+      <mxGeometry x="900" y="270" width="220" height="100" as="geometry"/>
+    </mxCell>
+    
+    <!-- СООБЩЕНИЕ -->
+    <mxCell id="message" value="&lt;b&gt;✉️ СООБЩЕНИЕ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 conversation_id&lt;/b&gt; : int FK&lt;br&gt;👤 тип_отправителя : enum&lt;br&gt;&lt;b&gt;🔗 id_отправителя&lt;/b&gt; : int&lt;br&gt;💬 сообщение : text&lt;br&gt;👁️ прочитано : tinyint(1)&lt;br&gt;📅 время_прочтения : datetime&lt;br&gt;📅 создано : datetime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="1150" y="200" width="220" height="160" as="geometry"/>
+    </mxCell>
+    
+    <!-- ВЛОЖЕНИЯ -->
+    <mxCell id="attachment" value="&lt;b&gt;📎 ВЛОЖЕНИЕ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 message_id&lt;/b&gt; : int FK&lt;br&gt;📄 имя_файла : varchar(255)&lt;br&gt;📁 путь_файла : varchar(500)&lt;br&gt;📊 размер : int&lt;br&gt;🏷️ тип_файла : varchar(100)&lt;br&gt;📅 создано : datetime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="1150" y="380" width="220" height="150" as="geometry"/>
+    </mxCell>
+    
+    <!-- СВЯЗИ ЧАТА -->
+    <mxCell id="relConvParticipant" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#DB2777;endArrow=block;endFill=1;" edge="1" parent="1" source="conversation" target="participant">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relConvParticipant1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relConvParticipantN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <mxCell id="relConvMessage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#DB2777;endArrow=block;endFill=1;" edge="1" parent="1" source="conversation" target="message">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relConvMessage1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relConvMessageN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <mxCell id="relMessageAttach" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6B7280;endArrow=block;endFill=1;" edge="1" parent="1" source="message" target="attachment">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relMessageAttach1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relMessageAttachN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- ===== ДОПОЛНИТЕЛЬНЫЕ ТАБЛИЦЫ ===== -->
+    
+    <!-- СБРОС ПАРОЛЯ -->
+    <mxCell id="passwordReset" value="&lt;b&gt;🔑 СБРОС ПАРОЛЯ&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;✉️ email : varchar(255)&lt;br&gt;🔐 токен : varchar(255)&lt;br&gt;👤 тип_аккаунта : enum&lt;br&gt;⏰ истекает : datetime&lt;br&gt;📅 создан : timestamp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="900" y="450" width="220" height="150" as="geometry"/>
+    </mxCell>
+    
+    <!-- УВЕДОМЛЕНИЯ ЦЕНТРА -->
+    <mxCell id="notifCentre" value="&lt;b&gt;🔔 УВЕДОМЛЕНИЯ ЦЕНТРА&lt;/b&gt;&lt;br&gt;──────────&lt;br&gt;&lt;b&gt;🔑 id&lt;/b&gt; : int PK&lt;br&gt;&lt;b&gt;🔗 centre_id&lt;/b&gt; : int FK&lt;br&gt;📝 сообщение : text&lt;br&gt;🏷️ тип : varchar(50)&lt;br&gt;👁️ прочитано : tinyint(1)&lt;br&gt;📅 дата_создания : timestamp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=2;fontSize=9;shadow=1;arcSize=10;" vertex="1" parent="1">
+      <mxGeometry x="600" y="1070" width="220" height="140" as="geometry"/>
+    </mxCell>
+    
+    <!-- СВЯЗЬ ЦЕНТР-УВЕДОМЛЕНИЯ -->
+    <mxCell id="relCentreNotif" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#10B981;endArrow=block;endFill=1;" edge="1" parent="1" source="centre" target="notifCentre">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="relCentreNotif1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="relCentreNotifN" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;" vertex="1" connectable="0" parent="1">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <mxPoint as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    
+    <!-- ===== ПОЯСНЕНИЯ ===== -->
+    <mxCell id="notePK" value="🔑 Первичный ключ (PK) - Уникальный идентификатор" style="note;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#EAB308;fontSize=8;shadow=1;" vertex="1" parent="1">
+      <mxGeometry x="250" y="650" width="190" height="25" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="noteFK" value="🔗 Внешний ключ (FK) - Ссылка на другую таблицу" style="note;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#EAB308;fontSize=8;shadow=1;" vertex="1" parent="1">
+      <mxGeometry x="450" y="650" width="200" height="25" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="noteUK" value="🔐 Уникальный ключ (UK) - Уникальное значение в таблице" style="note;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#EAB308;fontSize=8;shadow=1;" vertex="1" parent="1">
+      <mxGeometry x="660" y="650" width="210" height="25" as="geometry"/>
+    </mxCell>
+    
+  </root>
+</mxGraphModel>
